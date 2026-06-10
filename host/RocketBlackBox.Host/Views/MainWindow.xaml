@@ -1,0 +1,102 @@
+<Window x:Class="RocketBlackBox.Host.Views.MainWindow"
+        x:Name="MainWin"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:RocketBlackBox.Host.ViewModels"
+        xmlns:views="clr-namespace:RocketBlackBox.Host.Views"
+        Title="{Binding Title}"
+        Height="800" Width="1200"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Toolbar -->
+            <RowDefinition Height="*"/>       <!-- Main content -->
+            <RowDefinition Height="Auto"/>   <!-- Status bar -->
+        </Grid.RowDefinitions>
+
+        <!-- ── Toolbar ──────────────────────────────────────── -->
+        <ToolBar Grid.Row="0" Margin="2">
+            <Button Command="{Binding OpenFileCommand}" Content="📂 Open File"
+                    ToolTip="Open a local .rbf file" Margin="2"/>
+            <Button Command="{Binding ConnectDeviceCommand}" Content="📡 Connect"
+                    ToolTip="Connect to device over WiFi" Margin="2"/>
+            <Button Command="{Binding GenerateTestDataCommand}"
+                    Content="🧪 Test Data"
+                    ToolTip="Generate synthetic flight data" Margin="2"/>
+            <Separator/>
+            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center"
+                       Margin="8,0" Foreground="#555"/>
+            <ProgressBar Width="100" Height="16"
+                         Value="{Binding ProgressPercent}" Maximum="100"
+                         Visibility="{Binding IsLoading,
+                         Converter={StaticResource BoolToVisibility}}"/>
+        </ToolBar>
+
+        <!-- ── Main Content: 3D View + Sidebar ─────────────── -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>   <!-- 3D view -->
+                <ColumnDefinition Width="*"/>    <!-- Sidebar -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 3D Trajectory View -->
+            <views:TrajectoryView Grid.Column="0"
+                Points="{Binding DataContext.TrajectoryPoints, ElementName=MainWin}"/>
+
+            <!-- Sidebar with stats and data -->
+            <TabControl Grid.Column="1" Margin="4">
+                <TabItem Header="📊 Stats">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Flight Statistics"
+                                   FontSize="16" FontWeight="Bold"
+                                   Margin="0,0,0,12"/>
+                        <TextBlock Text="Max Altitude:"/>
+                        <TextBlock Text="{Binding MaxAltitude, StringFormat='{}{0:F2} m'}"
+                                   FontSize="20" Foreground="#2196F3"/>
+                        <TextBlock Text="Max Speed:" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding MaxSpeed, StringFormat='{}{0:F2} m/s'}"
+                                   FontSize="20" Foreground="#FF9800"/>
+                        <TextBlock Text="Max Distance:" Margin="0,8,0,0"/>
+                        <TextBlock Text="{Binding MaxDistance, StringFormat='{}{0:F2} m'}"
+                                   FontSize="20" Foreground="#4CAF50"/>
+                        <Separator Margin="0,12"/>
+                        <TextBlock Text="Session Info:" FontWeight="Bold"/>
+                        <TextBlock>
+                            <Run Text="Frames: "/>
+                            <Run Text="{Binding CurrentSession.FrameCount, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Duration: "/>
+                            <Run Text="{Binding CurrentSession.DurationSeconds, Mode=OneWay, StringFormat='{}{0:F2} s'}"/>
+                        </TextBlock>
+                        <TextBlock>
+                            <Run Text="Sample Rate: "/>
+                            <Run Text="{Binding CurrentSession.SampleRate, Mode=OneWay}"/>
+                            <Run Text=" Hz"/>
+                        </TextBlock>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="📥 Download">
+                    <views:DownloadView/>
+                </TabItem>
+            </TabControl>
+        </Grid>
+
+        <!-- ── Status Bar ───────────────────────────────────── -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusText}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock Text="Rocket Black Box v2"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

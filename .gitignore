@@ -1,0 +1,40 @@
+# ESP-IDF build outputs
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/*.bin
+firmware/*.elf
+firmware/*.map
+
+# .NET build outputs
+host/**/bin/
+host/**/obj/
+host/SmokeTest/
+
+# PCB manufacturing outputs
+hardware/gerber/
+
+# LCEDA history backups
+History/
+
+# Netlist exports
+*Netlist_*.tel
+*Netlist_*.net
+
+# IDE / editor
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude local config
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc

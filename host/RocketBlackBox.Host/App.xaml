@@ -1,0 +1,25 @@
+<Application x:Class="RocketBlackBox.Host.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:RocketBlackBox.Host"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Converters -->
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+            <local:BoolNegateConverter x:Key="BoolNegate"/>
+
+            <!-- Theme colors -->
+            <SolidColorBrush x:Key="PrimaryBrush" Color="#2196F3"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="#FF5722"/>
+            <SolidColorBrush x:Key="SuccessBrush" Color="#4CAF50"/>
+            <SolidColorBrush x:Key="ErrorBrush" Color="#F44336"/>
+
+            <!-- Styles -->
+            <Style TargetType="Button">
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="Margin" Value="2"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

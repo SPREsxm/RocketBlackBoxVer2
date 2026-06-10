@@ -1,0 +1,35 @@
+<UserControl x:Class="RocketBlackBox.Host.Controls.FlightTimeline"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Playback controls -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4">
+            <Button x:Name="PlayBtn" Content="▶" Width="30" Height="24"
+                    Click="PlayBtn_Click" ToolTip="Play"/>
+            <Button x:Name="PauseBtn" Content="⏸" Width="30" Height="24"
+                    Click="PauseBtn_Click" ToolTip="Pause" Margin="2,0"/>
+            <Button Content="⏮" Width="30" Height="24"
+                    Click="ResetBtn_Click" ToolTip="Reset" Margin="0,0,8,0"/>
+
+            <Slider x:Name="TimelineSlider" Minimum="0" Maximum="1"
+                     Value="0" Width="200" VerticalAlignment="Center"
+                     ValueChanged="TimelineSlider_ValueChanged"
+                     IsSnapToTickEnabled="True" TickFrequency="0.001"/>
+
+            <TextBlock x:Name="TimeLabel" VerticalAlignment="Center"
+                        Margin="8,0" FontSize="12" Width="80"
+                        Text="0.000s / 0.000s"/>
+        </StackPanel>
+
+        <!-- Event markers (can be extended for launch, apogee, etc.) -->
+        <Canvas Grid.Row="1" Height="24" Background="#1A1A2E">
+            <!-- Markers injected programmatically -->
+        </Canvas>
+    </Grid>
+</UserControl>

@@ -1,0 +1,60 @@
+<UserControl x:Class="RocketBlackBox.Host.Views.TrajectoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:h="http://helix-toolkit.org/wpf"
+             xmlns:vm="clr-namespace:RocketBlackBox.Host.ViewModels">
+
+    <UserControl.DataContext>
+        <vm:TrajectoryViewModel/>
+    </UserControl.DataContext>
+
+    <Grid>
+        <h:HelixViewport3D x:Name="Viewport"
+                            ShowCoordinateSystem="True"
+                            CoordinateSystemLabelForeground="White"
+                            Background="#1E1E2E">
+
+            <h:DefaultLights/>
+
+            <!-- Grid for spatial reference -->
+            <h:GridLinesVisual3D x:Name="GridLines"
+                                  Width="100" Length="100"
+                                  MajorDistance="10" MinorDistance="1"
+                                  Thickness="0.01" Fill="#20FFFFFF"/>
+
+            <!-- Trajectory line -->
+            <h:LinesVisual3D x:Name="TrajectoryLines"
+                              Points="{Binding TrajectoryPoints}"
+                              Color="#FF5722" Thickness="2"/>
+
+            <!-- Trajectory points -->
+            <h:PointsVisual3D x:Name="TrajectoryPointsVis"
+                               Points="{Binding TrajectoryPoints}"
+                               Color="#FF9800" Size="5"/>
+
+            <!-- Start marker (green) -->
+            <h:SphereVisual3D x:Name="StartMarker" Radius="1.5" Fill="#4CAF50"/>
+
+            <!-- End marker (red) -->
+            <h:SphereVisual3D x:Name="EndMarker" Radius="1.5" Fill="#F44336"/>
+
+        </h:HelixViewport3D>
+
+        <!-- Overlay panel -->
+        <StackPanel VerticalAlignment="Top" HorizontalAlignment="Left"
+                     Margin="8" Background="#88000000">
+            <TextBlock Foreground="#CCC" FontSize="11" FontFamily="Consolas">
+                <Run Text="Frames: "/>
+                <Run x:Name="FrameCounter" Text="—"/>
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Controls -->
+        <StackPanel Orientation="Horizontal"
+                     VerticalAlignment="Top" HorizontalAlignment="Right" Margin="8">
+            <CheckBox Content="Grid" IsChecked="{Binding ShowGrid}"
+                       Checked="OnGridToggled" Unchecked="OnGridToggled"
+                       Foreground="White" Margin="4"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
