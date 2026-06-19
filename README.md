@@ -114,5 +114,4 @@ dotnet run --project RocketBlackBox.Host
 | 成本 | < ¥150 | 含 PCB + 元件 |
 
 ## 许可证
-
-MIT
+Only can use by personaly, thank you!
